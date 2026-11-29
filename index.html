@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffdce8">
+  <title>Payapa sa Iyong Pangalan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="ambient-hearts" aria-hidden="true"></div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <!-- FIRST SCREEN: QR code -->
+  <section id="qrPage" class="screen qr-screen">
+    <div class="qr-card">
+      <p class="tiny-title">A LITTLE SURPRISE FOR YOU</p>
+      <h1>Scan with love ♡</h1>
+      <p class="subtext">A little gift is waiting on the other side.</p>
+      <div class="qr-frame">
+        <div id="qrcode"></div>
+        <span class="qr-heart">♥</span>
+      </div>
+      <p class="qr-caption">SCAN ME</p>
+      <p class="microcopy">After scanning, tap YES to see your gift.</p>
+      <button class="text-button" id="previewButton">Preview the surprise</button>
+    </div>
+  </section>
+
+  <!-- GIFT QUESTION -->
+  <section id="questionPage" class="screen hidden">
+    <div class="question-card">
+      <div class="cute-sticker">૮ ˶ᵔ ᵕ ᵔ˶ ა</div>
+      <p class="tiny-title">A QUESTION FOR YOU</p>
+      <h1>Do you want to see my little present?</h1>
+      <p class="subtext">I made something special just for you ♡</p>
+      <div class="choice-row">
+        <button id="yesButton" class="pill-button yes">YES, PLEASE!</button>
+        <button id="noButton" class="pill-button no">No</button>
+      </div>
+      <p id="noMessage" class="no-message" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- GIFT MENU, inspired by the video -->
+  <section id="giftPage" class="screen hidden">
+    <div class="gift-layout">
+      <aside class="bouquet-card">
+        <p class="tiny-title">A BOUQUET JUST FOR YOU</p>
+        <div class="bouquet-art" aria-label="Illustration of a pink bouquet">💐</div>
+        <h2>For my Bebe Jenicka</h2>
+        <p>A little reminder that you deserve softness, joy, loyalty, peace, enough, and real Love.</p>
+      </aside>
+
+      <main class="gift-menu">
+        <p class="tiny-title">MADE WITH LOVE</p>
+        <h1>Made just for you ♡</h1>
+        <p class="subtext">Choose a little gift to open.</p>
+        <div class="gift-grid">
+          <button class="gift-tile" data-open="letterPage"><span>✉️</span><b>A Letter</b></button>
+          <button class="gift-tile" data-open="photoPage"><span>📷</span><b>A Memory</b></button>
+          <button class="gift-tile" data-open="promisePage"><span>🎀</span><b>A Promise</b></button>
+          <button class="gift-tile" data-open="flowerPage"><span>🌹</span><b>For You</b></button>
+        </div>
+        <div class="music-control">
+          <button id="musicButton" class="music-button">♫ Pahintulot — Shirebound</button>
+          <span id="musicStatus">Song: <b>Pahintulot — Shirebound</b> (add your licensed audio file as music.mp3)</span>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letterPage" class="screen hidden inner-screen">
+    <article class="letter-paper">
+      <button class="back-button" data-back="giftPage">← Back to gifts</button>
+      <p class="tiny-title">A LETTER FROM MY HEART</p>
+      <h1>Payapa sa Iyong Pangalan</h1>
+      <div class="letter-body">
+        <p>Sa mundong puno ng kawalan, ikaw ang bukod tanging takbuhan. Nagsisilbing liwanag ng isipan, pusong puno ng kabiguan ikaw ang nag iisang hantungan. Magulong isipan, pusong puno ng kabiguan salita mong nag mimistulang kasagutan, na nagpapaliwanag puso't isipan. Magulong nakaraan walang matakbuhan, mabigat na nararamdaman di maiwasan, sapagkat walang taong mapag sabihan. Anxiety, stress o kung ano paman, lahat naranasan. Subalit sa kabila ng lahat ng pinagdaanan, parang may mistulang nagliliwanag sa paroroonan. Liwanag na nagsisilbing pag asa ng pusong walang patutunguhan, kaya ikaw ang aking naging takbuhan. Jenicka, pangalan mong ngayon ko lang natagpuan, na tila tinadhana ng kalangitan, sapagkat tayo ay mag katulad ng pinagdaanan.</p>
+        <p>Maingay ang mundo puno ng sigalot at gulo, pero kapag ipagkakatiwala mo sakin angpuso mo sisiguraduhin kong masaya at payapa ito, hindi kita pipiliting angkinin, hindi ko hahawakan ng mahigpit ang iyong kamay, hindi ko hahadlangan ang iyong daan, subalit hihintayin kitang ako’y iyong pagkatiwalaan. Kaya kung ako man ay iyong pahihintulutang mahalin ka, ipapangako kong payapa ka, payapa na maging ikaw, na pipiliin ko araw araw.</p>
+      </div>
+      <p class="letter-sign">— With sincerity, ♡</p>
+    </article>
+  </section>
+
+  <!-- OPTIONAL GIFT PAGES -->
+  <section id="photoPage" class="screen hidden inner-screen">
+    <div class="photo-album">
+      <button class="back-button" data-back="giftPage">← Back to gifts</button>
+      <p class="tiny-title">OUR LITTLE GALLERY</p>
+      <h1>Little memories ♡</h1>
+      <p class="gallery-intro">A collection of moments worth keeping.</p>
+      <div class="photo-grid">
+        <figure class="photo-slot"><img src="photo1.jpg.png" alt="Memory 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">＋<span>Add photo1.jpg</span></div></figure>
+        <figure class="photo-slot"><img src="photo2.jpg.jfif" alt="Memory 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">＋<span>Add photo2.jpg</span></div></figure>
+        <figure class="photo-slot"><img src="photo3.jpg.jfif" alt="Memory 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">＋<span>Add photo3.jpg</span></div></figure>
+        <figure class="photo-slot"><img src="photo4.jpg.jfif" alt="Memory 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">＋<span>Add photo4.jpg</span></div></figure>
+        <figure class="photo-slot"><img src="photo5.jpg.jfif" alt="Memory 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">＋<span>Add photo5.jpg</span></div></figure>
+        <figure class="photo-slot"><img src="photo6.jpg.jfif" alt="Memory 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">＋<span>Add photo6.jpg</span></div></figure>
+        <figure class="photo-slot"><img src="photo7.jpg.jfif" alt="Memory 7" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">＋<span>Add photo7.jpg</span></div></figure>
+        <figure class="photo-slot"><img src="photo8.jpg.jfif" alt="Memory 8" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">＋<span>Add photo8.jpg</span></div></figure>
+        <figure class="photo-slot"><img src="photo9.jpg.jfif" alt="Memory 9" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">＋<span>Add photo9.jpg</span></div></figure>
+        <figure class="photo-slot"><img src="photo10.jpg.jfif" alt="Memory 10" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">＋<span>Add photo10.jpg</span></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="promisePage" class="screen hidden inner-screen">
+    <div class="mini-card">
+      <button class="back-button" data-back="giftPage">← Back to gifts</button>
+      <div class="big-emoji">🎀</div>
+      <h1>A gentle promise</h1>
+      <p>I won't rush your heart. I'll respect your pace, listen when you need someone, and keep choosing kindness. Your peace will always matter for me.</p>
+    </div>
+  </section>
+
+  <section id="flowerPage" class="screen hidden inner-screen">
+    <div class="mini-card">
+      <button class="back-button" data-back="giftPage">← Back to gifts</button>
+      <div class="big-emoji">🌹</div>
+      <h1>Just because</h1>
+      <p>For the days when the world feels too loud may you always find a quiet place to breathe, and may you never forget how precious you are. And I always remind you that I'm always here for you no matter how life hard it gets.</p>
+    </div>
+  </section>
+
+  <audio id="backgroundMusic" src="music.mp3" loop preload="none"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
